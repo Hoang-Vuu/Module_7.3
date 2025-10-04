@@ -42,15 +42,8 @@ public class CurrencyController {
 
     public void addCurrency(String abbreviation, String name, double rateToUsd) {
         try {
-            var currencies = currencyDao.getAllCurrencies();
-            if (currencies == null) throw new Exception("Cannot fetch data from DB");
-
-            ObservableList<String> list = FXCollections.observableArrayList();
-            for (Currency c : currencies) {
-                // Dùng đúng getter từ Currency entity
-                list.add(c.getName() + " (" + c.getAbbreviation() + "): " + c.getRateToUsd());
-            }
-            currencyListView.setItems(list);
+            Currency newCurrency = new Currency(abbreviation, name, rateToUsd);
+            currencyDao.insertCurrency(newCurrency);
         } catch (Exception e) {
             e.printStackTrace();
             Alert alert = new Alert(Alert.AlertType.ERROR);
