@@ -14,7 +14,19 @@ public class CurrencyController {
         this.currencyDao = new CurrencyDao();
     }
 
-    private CurrencyDao currencyDao = new CurrencyDao();
+    public double convert(String from, String to, double amount) {
+        try {
+            double rateFrom = currencyDao.getRateByAbbreviation(from);
+            double rateTo = currencyDao.getRateByAbbreviation(to);
+            return amount * (rateTo / rateFrom);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,
+                    "Error accessing database: " + e.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return 0;
+        }
+    }
 
     // Hàm này sẽ tự động chạy sau khi FXML load xong
     public void initialize() {
