@@ -35,9 +35,9 @@ public class CurrencyConverterView extends JFrame {
         amountField = new JTextField();
         panel.add(amountField);
 
-    public void display(MainController mainController) {
-        Stage newStage = new Stage();
-        newStage.setTitle("Add New Currency");
+        panel.add(new JLabel("From:"));
+        fromCurrency = new JComboBox<>();
+        panel.add(fromCurrency);
 
         GridPane grid = new GridPane();
         grid.setPadding(new Insets(10));
