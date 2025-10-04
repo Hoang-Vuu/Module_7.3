@@ -28,9 +28,16 @@ public class CurrencyController {
         }
     }
 
-    // Hàm này sẽ tự động chạy sau khi FXML load xong
-    public void initialize() {
-        updateCurrencyList();
+    public List<Currency> getAllCurrencies() {
+        try {
+            return currencyDao.getAllCurrencies();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,
+                    "Cannot retrieve currencies: " + e.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return null;
+        }
     }
 
     // Cập nhật danh sách tiền tệ trong ListView
