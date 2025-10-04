@@ -5,8 +5,6 @@ import entity.Currency;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.List;
 
 public class CurrencyConverterView extends JFrame {
@@ -57,29 +55,25 @@ public class CurrencyConverterView extends JFrame {
 
         loadCurrencies();
 
-        convertButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                try {
-                    double amount = Double.parseDouble(amountField.getText());
-                    String from = (String) fromCurrency.getSelectedItem();
-                    String to = (String) toCurrency.getSelectedItem();
-                    double result = controller.convert(from, to, amount);
-                    resultLabel.setText(String.format("%.2f", result));
-                } catch (NumberFormatException ex) {
-                    JOptionPane.showMessageDialog(null,
-                            "Please enter a valid number.",
-                            "Input Error",
-                            JOptionPane.ERROR_MESSAGE);
-                }
+        convertButton.addActionListener(e -> {
+            try {
+                double amount = Double.parseDouble(amountField.getText());
+                String from = (String) fromCurrency.getSelectedItem();
+                String to = (String) toCurrency.getSelectedItem();
+                double result = controller.convert(from, to, amount);
+                resultLabel.setText(String.format("%.2f", result));
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null,
+                        "Please enter a valid number.",
+                        "Input Error",
+                        JOptionPane.ERROR_MESSAGE);
             }
         });
 
-        addButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showAddCurrencyDialog();
-            }
+        addButton.addActionListener(e -> {
+            // mở JFrame riêng để thêm currency
+            AddCurrencyFrame addFrame = new AddCurrencyFrame(controller, this::loadCurrencies);
+            addFrame.setVisible(true);
         });
     }
 
@@ -91,34 +85,6 @@ public class CurrencyConverterView extends JFrame {
             for (Currency c : currencies) {
                 fromCurrency.addItem(c.getAbbreviation());
                 toCurrency.addItem(c.getAbbreviation());
-            }
-        }
-    }
-
-    private void showAddCurrencyDialog() {
-        JTextField nameField = new JTextField();
-        JTextField abbrField = new JTextField();
-        JTextField rateField = new JTextField();
-
-        Object[] message = {
-                "Name:", nameField,
-                "Abbreviation:", abbrField,
-                "Rate to USD:", rateField
-        };
-
-        int option = JOptionPane.showConfirmDialog(null, message, "Add New Currency", JOptionPane.OK_CANCEL_OPTION);
-        if (option == JOptionPane.OK_OPTION) {
-            try {
-                String name = nameField.getText();
-                String abbr = abbrField.getText();
-                double rate = Double.parseDouble(rateField.getText());
-                controller.addCurrency(abbr, name, rate);
-                loadCurrencies();
-            } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(null,
-                        "Please enter a valid number for rate.",
-                        "Input Error",
-                        JOptionPane.ERROR_MESSAGE);
             }
         }
     }
