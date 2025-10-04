@@ -45,12 +45,10 @@ public class CurrencyController {
             Currency newCurrency = new Currency(abbreviation, name, rateToUsd);
             currencyDao.insertCurrency(newCurrency);
         } catch (Exception e) {
-            e.printStackTrace();
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Database Error");
-            alert.setHeaderText(null);
-            alert.setContentText("Cannot retrieve currencies from the database!");
-            alert.showAndWait();
+            JOptionPane.showMessageDialog(null,
+                    "Cannot insert currency: " + e.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 
