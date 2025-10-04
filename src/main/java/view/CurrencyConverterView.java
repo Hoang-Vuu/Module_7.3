@@ -28,7 +28,8 @@ public class CurrencyConverterView extends JFrame {
         setSize(450, 250);
         setLocationRelativeTo(null);
 
-public class AddCurrencyWindow {
+        JPanel panel = new JPanel();
+        panel.setLayout(new GridLayout(6, 2, 5, 5));
 
     private CurrencyDao currencyDao = new CurrencyDao();
 
