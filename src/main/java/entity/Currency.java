@@ -24,5 +24,15 @@ public class Currency {
         this.rateToUsd = rateToUsd;
     }
 
-    // Getters & Setters
+    // Getters
+    public Long getId() { return id; }
+    public String getAbbreviation() { return abbreviation; }
+    public String getName() { return name; }
+    public double getRateToUsd() { return rateToUsd; }
+
+    // Setters
+    public void setId(Long id) { this.id = id; }
+    public void setAbbreviation(String abbreviation) { this.abbreviation = abbreviation; }
+    public void setName(String name) { this.name = name; }
+    public void setRateToUsd(double rateToUsd) { this.rateToUsd = rateToUsd; }
 }
