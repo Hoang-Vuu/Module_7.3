@@ -123,8 +123,7 @@ public class CurrencyConverterView extends JFrame {
         }
     }
 
-        Scene scene = new Scene(grid, 300, 200);
-        newStage.setScene(scene);
-        newStage.showAndWait();
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new CurrencyConverterView().setVisible(true));
     }
 }
