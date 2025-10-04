@@ -31,7 +31,9 @@ public class CurrencyConverterView extends JFrame {
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(6, 2, 5, 5));
 
-    private CurrencyDao currencyDao = new CurrencyDao();
+        panel.add(new JLabel("Amount:"));
+        amountField = new JTextField();
+        panel.add(amountField);
 
     public void display(MainController mainController) {
         Stage newStage = new Stage();
