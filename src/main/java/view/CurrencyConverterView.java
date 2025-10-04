@@ -46,8 +46,68 @@ public class CurrencyConverterView extends JFrame {
         convertButton = new JButton("Convert");
         panel.add(convertButton);
 
-        Button addButton = new Button("Add");
-        addButton.setOnAction(e -> {
+        addButton = new JButton("Add Currency");
+        panel.add(addButton);
+
+        panel.add(new JLabel("Result:"));
+        resultLabel = new JLabel("0.00");
+        panel.add(resultLabel);
+
+        add(panel);
+
+        loadCurrencies();
+
+        convertButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    double amount = Double.parseDouble(amountField.getText());
+                    String from = (String) fromCurrency.getSelectedItem();
+                    String to = (String) toCurrency.getSelectedItem();
+                    double result = controller.convert(from, to, amount);
+                    resultLabel.setText(String.format("%.2f", result));
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(null,
+                            "Please enter a valid number.",
+                            "Input Error",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
+
+        addButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showAddCurrencyDialog();
+            }
+        });
+    }
+
+    private void loadCurrencies() {
+        List<Currency> currencies = controller.getAllCurrencies();
+        if (currencies != null) {
+            fromCurrency.removeAllItems();
+            toCurrency.removeAllItems();
+            for (Currency c : currencies) {
+                fromCurrency.addItem(c.getAbbreviation());
+                toCurrency.addItem(c.getAbbreviation());
+            }
+        }
+    }
+
+    private void showAddCurrencyDialog() {
+        JTextField nameField = new JTextField();
+        JTextField abbrField = new JTextField();
+        JTextField rateField = new JTextField();
+
+        Object[] message = {
+                "Name:", nameField,
+                "Abbreviation:", abbrField,
+                "Rate to USD:", rateField
+        };
+
+        int option = JOptionPane.showConfirmDialog(null, message, "Add New Currency", JOptionPane.OK_CANCEL_OPTION);
+        if (option == JOptionPane.OK_OPTION) {
             try {
                 String name = nameField.getText();
                 String abbr = abbrField.getText();
