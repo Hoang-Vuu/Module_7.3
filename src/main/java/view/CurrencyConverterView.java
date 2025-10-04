@@ -111,19 +111,14 @@ public class CurrencyConverterView extends JFrame {
             try {
                 String name = nameField.getText();
                 String abbr = abbrField.getText();
-                double rateToUsd = Double.parseDouble(rateField.getText());
-
-                Currency newCurrency = new Currency(abbr, name, rateToUsd);
-                currencyDao.insertCurrency(newCurrency);
-
-                newStage.close();
-                mainController.updateCurrencyList(); // refresh main list
-            } catch (Exception ex) {
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Input Error");
-                alert.setHeaderText(null);
-                alert.setContentText("Invalid input or database error!");
-                alert.showAndWait();
+                double rate = Double.parseDouble(rateField.getText());
+                controller.addCurrency(abbr, name, rate);
+                loadCurrencies();
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null,
+                        "Please enter a valid number for rate.",
+                        "Input Error",
+                        JOptionPane.ERROR_MESSAGE);
             }
         });
 
