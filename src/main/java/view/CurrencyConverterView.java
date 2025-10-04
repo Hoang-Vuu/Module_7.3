@@ -1,7 +1,6 @@
 package view;
 
-import controller.MainController;
-import dao.CurrencyDao;
+import controller.CurrencyController;
 import entity.Currency;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
