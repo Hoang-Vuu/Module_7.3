@@ -120,15 +120,8 @@ public class CurrencyConverterView extends JFrame {
                         "Input Error",
                         JOptionPane.ERROR_MESSAGE);
             }
-        });
-
-        grid.add(new Label("Name:"), 0, 0);
-        grid.add(nameField, 1, 0);
-        grid.add(new Label("Abbreviation:"), 0, 1);
-        grid.add(abbrField, 1, 1);
-        grid.add(new Label("Rate to USD:"), 0, 2);
-        grid.add(rateField, 1, 2);
-        grid.add(addButton, 1, 3);
+        }
+    }
 
         Scene scene = new Scene(grid, 300, 200);
         newStage.setScene(scene);
