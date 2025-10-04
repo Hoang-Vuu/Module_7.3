@@ -6,7 +6,7 @@ import entity.Currency;
 import javax.swing.*;
 import java.util.List;
 
-public class MainController {
+public class CurrencyController {
 
     // Bind ListView trong FXML
     public ListView<String> currencyListView;
