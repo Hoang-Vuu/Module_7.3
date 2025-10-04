@@ -2,11 +2,31 @@ package view;
 
 import controller.CurrencyController;
 import entity.Currency;
-import javafx.geometry.Insets;
-import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
-import javafx.stage.Stage;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.List;
+
+public class CurrencyConverterView extends JFrame {
+
+    private JTextField amountField;
+    private JComboBox<String> fromCurrency;
+    private JComboBox<String> toCurrency;
+    private JButton convertButton;
+    private JButton addButton;
+    private JLabel resultLabel;
+
+    private CurrencyController controller;
+
+    public CurrencyConverterView() {
+        controller = new CurrencyController();
+
+        setTitle("Currency Converter");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(450, 250);
+        setLocationRelativeTo(null);
 
 public class AddCurrencyWindow {
 
