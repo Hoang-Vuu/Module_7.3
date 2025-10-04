@@ -8,8 +8,11 @@ import java.util.List;
 
 public class CurrencyController {
 
-    // Bind ListView trong FXML
-    public ListView<String> currencyListView;
+    private CurrencyDao currencyDao;
+
+    public CurrencyController() {
+        this.currencyDao = new CurrencyDao();
+    }
 
     private CurrencyDao currencyDao = new CurrencyDao();
 
