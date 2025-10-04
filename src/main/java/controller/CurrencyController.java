@@ -51,11 +51,4 @@ public class CurrencyController {
                     JOptionPane.ERROR_MESSAGE);
         }
     }
-
-    // Xử lý nút "Add Currency"
-    public void handleAddCurrencyButton() {
-        AddCurrencyWindow addWindow = new AddCurrencyWindow();
-        // showAndWait sẽ đợi user thêm xong rồi mới refresh danh sách
-        addWindow.display(this);
-    }
 }
