@@ -40,8 +40,7 @@ public class CurrencyController {
         }
     }
 
-    // Cập nhật danh sách tiền tệ trong ListView
-    public void updateCurrencyList() {
+    public void addCurrency(String abbreviation, String name, double rateToUsd) {
         try {
             var currencies = currencyDao.getAllCurrencies();
             if (currencies == null) throw new Exception("Cannot fetch data from DB");
