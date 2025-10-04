@@ -43,9 +43,8 @@ public class CurrencyConverterView extends JFrame {
         toCurrency = new JComboBox<>();
         panel.add(toCurrency);
 
-        TextField nameField = new TextField();
-        TextField abbrField = new TextField();
-        TextField rateField = new TextField();
+        convertButton = new JButton("Convert");
+        panel.add(convertButton);
 
         Button addButton = new Button("Add");
         addButton.setOnAction(e -> {
